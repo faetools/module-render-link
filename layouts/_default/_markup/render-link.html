@@ -1,0 +1,1 @@
+{{ if .Destination }}<a href="{{ .Destination | safeURL }}"{{ with .Title}} title="{{ . }}"{{ end }}{{ if strings.HasPrefix .Destination "#" }} class="anchor"{{ else if strings.HasPrefix .Destination "http" }} class="external" target="_blank"{{ else }} class="internal"{{ end }}>{{ .Text | markdownify }}</a>{{ else }}{{ .Text | markdownify }}{{ end }}

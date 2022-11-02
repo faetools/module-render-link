@@ -1,1 +1,60 @@
-{{ if .Destination }}<a href="{{ .Destination | safeURL }}"{{ with .Title}} title="{{ . }}"{{ end }}{{ if strings.HasPrefix .Destination "#" }} class="anchor"{{ else if strings.HasPrefix .Destination "http" }} class="external" target="_blank"{{ else }} class="internal"{{ end }}>{{ .Text | markdownify }}</a>{{ else }}{{ .Text | markdownify }}{{ end }}
+{{- $title := .Title -}}
+{{- $dest := index (split .Destination "#") 0 -}}
+{{- $anchor := index (split .Destination "#") 1 -}}
+{{- $doNotLink := false -}}
+{{- $page := slice -}}
+{{- $external := strings.HasPrefix $dest "http" -}}
+
+{{- /* try to find the page */ -}}
+{{ with or
+	(where site.Pages "RelPermalink" $dest)
+	(where site.Pages "Permalink" $dest)
+	(where site.Pages "Aliases" "intersect" (slice $dest))
+	(where site.Pages "Params.id" ($dest | strings.TrimPrefix "/"))
+}}{{ with index . 0 -}}
+	{{ $page = . }}
+	{{- $dest = .RelPermalink -}}
+
+	{{- /* set the title according to the defined link title */ -}}
+	{{- if not $title -}}
+		{{- $title = .LinkTitle -}}
+	{{- end -}}
+{{- end }}{{ end -}}
+
+{{- /* don't link if it's internal but we can't find it */ -}}
+{{- if not (or $external $page) -}}
+	{{- $doNotLink = true -}}
+{{- end -}}
+
+{{- if $external }}{{ with site.Data.links -}}
+	{{ with index . $.Destination -}}{{ with .data -}}
+		{{- if .doNotLink -}}
+			{{- $doNotLink = true -}}
+			{{- warnf "link %s seems broken, will not be linked to" $.Destination }}
+		{{- end -}}
+
+		{{- /* set the title according to the web page itself */ -}}
+		{{- if not $title }}{{ $title = .title }}{{ end -}}
+
+		{{- /* was redirected, send people to the right link. */ -}}
+		{{- with .location }}{{ $dest = . }}{{ end -}}
+	{{- end -}}{{- else -}}{{ if not $page }}
+		{{- $doNotLink = true -}}
+	{{- end }}{{ end -}}
+{{- end }}{{ end -}}
+
+{{- if $doNotLink -}}
+	{{- .Text | safeHTML -}}
+{{- else -}}
+	{{- $class := slice -}}
+
+	{{- if $external -}}
+		{{- $class = $class | append "external" -}}
+	{{- else if $dest -}}
+		{{- $class = $class | append "internal" -}}
+	{{ else if $anchor }}
+		{{ $class = $class | append "anchor" -}}
+	{{- end -}}
+
+	<a href="{{ $dest | safeURL }}{{ with $anchor }}#{{ . }}{{ end }}"{{ with $title }} title="{{ . }}"{{ end }}{{ with $class }} class="{{ delimit . " " }}"{{ end }}{{ if $external }} target="_blank"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- end -}}

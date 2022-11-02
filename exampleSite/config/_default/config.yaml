@@ -1,0 +1,4 @@
+title: Example Render Link Site
+module:
+  imports:
+    - path: github.com/faetools/module-render-link

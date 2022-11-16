@@ -56,5 +56,5 @@
 		{{ $class = $class | append "anchor" -}}
 	{{- end -}}
 
-	<a href="{{ $dest | safeURL }}{{ with $anchor }}#{{ . }}{{ end }}"{{ with $title }} title="{{ . }}"{{ end }}{{ with $class }} class="{{ delimit . " " }}"{{ end }}{{ if $external }} target="_blank"{{ end }}>{{ .Text | safeHTML }}</a>
+	<a href="{{ $dest | safeURL }}{{ with $anchor }}#{{ . }}{{ end }}"{{ with $title }} title="{{ . }}"{{ end }}{{ with $class }} class="{{ delimit . " " }}"{{ end }}{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>
 {{- end -}}

@@ -56,5 +56,19 @@
 		{{ $class = $class | append "anchor" -}}
 	{{- end -}}
 
-	<a href="{{ $dest | safeURL }}{{ with $anchor }}#{{ . }}{{ end }}"{{ with $title }} title="{{ . }}"{{ end }}{{ with $class }} class="{{ delimit . " " }}"{{ end }}{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>
+	<a
+		{{/* Link to the destination we have calculated */}}
+		href="{{ $dest | safeURL }}{{ with $anchor }}#{{ . }}{{ end }}"
+		{{/* Add the title we have determined */}}
+		{{ with $title }} title="{{ . }}"{{ end }}
+		{{/* Add all classes for custom styling */}}
+		{{ with $class }} class="{{ delimit . " " }}"{{ end }}
+
+		{{ if $external }}
+			{{/* Open external links in a new tab */}}
+			target="_blank"
+			{{/* Protects site from malicious intentions (specifically, the phishing attack called reverse tabnabbing) */}}
+			rel="noopener"
+		{{ end }}
+	>{{ .Text | safeHTML }}</a>
 {{- end -}}

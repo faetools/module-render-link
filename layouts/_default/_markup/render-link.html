@@ -2,11 +2,15 @@
 {{- $dest := index (split .Destination "#") 0 -}}
 {{- $anchor := index (split .Destination "#") 1 -}}
 {{- $doNotLink := false -}}
-{{- $page := slice -}}
 {{- $external := strings.HasPrefix $dest "http" -}}
 
+{{- $page := slice -}}
+{{ if and (not $dest) $anchor }}
+	{{ $page = .Page }}
+{{ end }}
+
 {{- /* try to find the page */ -}}
-{{ with or
+{{ if $dest }}{{ with or
 	(where site.Pages "RelPermalink" $dest)
 	(where site.Pages "Permalink" $dest)
 	(where site.Pages "Aliases" "intersect" (slice $dest))
@@ -19,7 +23,7 @@
 	{{- if not $title -}}
 		{{- $title = .LinkTitle -}}
 	{{- end -}}
-{{- end }}{{ end -}}
+{{- end }}{{ end }}{{ end -}}
 
 {{- /* don't link if it's internal but we can't find it */ -}}
 {{- if not (or $external $page) -}}

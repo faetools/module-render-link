@@ -35,6 +35,14 @@
     {{- end }}
 </ul>
 {{- end }}
+	<style>
+		.red {
+		color: red;
+	}
+	</style>
+
+	<p>A {{ partial "a" (dict "Class" "red" "Destination" "https://www.google.com" "Text" "hardcoded link") }} using the partial.</p>
+
   {{ .Content }}
 </article>
 

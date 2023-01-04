@@ -1,0 +1,6 @@
+{{ partial "a" (dict
+	"Title" (.Get "title")
+	"Destination" (.Get "href")
+	"Text" .Inner
+	"Class" (.Get "class")
+) -}}

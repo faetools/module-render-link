@@ -72,10 +72,15 @@
 		{{ with $class }} class="{{ delimit . " " }}"{{ end }}
 
 		{{ if $external }}
-			{{/* Open external links in a new tab */}}
+			{{/*
+				Open external links in a new tab
+				NOTE: This might not be a good reason, see: https://css-tricks.com/use-target_blank/#aa-a-bad-reason-internal-links-and-external-links-are-different
+			*/}}
 			target="_blank"
 			{{/* Protects site from malicious intentions (specifically, the phishing attack called reverse tabnabbing) */}}
 			rel="noopener"
 		{{ end }}
-	>{{ .Text | safeHTML }}</a>
+
+	{{/* Make sure the text gets properly rendered even if the user decides to have new lines in it. */}}
+	>{{ replace .Text "\n" "<br>" | safeHTML }}</a>
 {{- end -}}

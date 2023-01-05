@@ -44,6 +44,7 @@
 		{{- with .location }}{{ $dest = . }}{{ end -}}
 	{{- end -}}{{- else -}}{{ if not $page }}
 		{{- $doNotLink = true -}}
+		{{- warnf "external link %q does not appear in the link data and will not be rendered" $.Destination }}
 	{{- end }}{{ end -}}
 {{- end }}{{ end -}}
 

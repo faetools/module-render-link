@@ -1,1 +1,7 @@
-{{ partial "a" (dict "Title" .Title "Destination" .Destination "Text" .Text) -}}
+{{ partial "a" (dict
+	"Page" .Page.Page
+	"Destination" .Destination
+	"Title" .Title
+	"Text" .Text
+	"PlainText" .PlainText
+) }}

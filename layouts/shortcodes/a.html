@@ -1,6 +1,9 @@
 {{ partial "a" (dict
-	"Title" (.Get "title")
+	"Page" .Page.Page
 	"Destination" (.Get "href")
+	"Title" (.Get "title")
 	"Text" .Inner
+	"PlainText" (.Inner | plainify)
 	"Class" (.Get "class")
-) -}}
+	"Page" .Page
+) }}

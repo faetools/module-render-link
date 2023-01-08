@@ -35,7 +35,7 @@
 	{{- with index . $.Destination }}{{ with .data -}}
 		{{- if .doNotLink -}}
 			{{- $doNotLink = true -}}
-			{{- warnf "link %s seems broken, will not be linked to" $.Destination -}}
+			{{- warnf "external link %s seems broken and will not be rendered" $.Destination -}}
 		{{- end -}}
 
 		{{- /* set the title according to the web page itself */ -}}
@@ -44,8 +44,7 @@
 		{{- /* was redirected, send people to the right link. */ -}}
 		{{- with .location }}{{ $dest = . }}{{ end -}}
 	{{- end }}{{ else }}{{ if not $page -}}
-		{{- $doNotLink = true -}}
-		{{- warnf "external link %q does not appear in the link data and will not be rendered" $.Destination -}}
+		{{- warnf "external link %q does not appear in the link data" $.Destination -}}
 	{{- end }}{{ end -}}
 {{- end }}{{ end -}}
 

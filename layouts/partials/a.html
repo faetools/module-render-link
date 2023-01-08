@@ -28,6 +28,7 @@
 {{- /* don't link if it's internal but we can't find it */ -}}
 {{- if not (or $external $page) -}}
 	{{- $doNotLink = true -}}
+	{{- warnf "internal link %q was not found and will not be rendered" $.Destination -}}
 {{- end -}}
 
 {{- if $external }}{{ with site.Data.links -}}

@@ -5,18 +5,18 @@
 {{- $external := strings.HasPrefix $dest "http" -}}
 
 {{- $page := slice -}}
-{{ if and (not $dest) $anchor }}
-	{{ $page = .Page }}
-{{ end }}
+{{- if and (not $dest) $anchor -}}
+	{{- $page = .Page -}}
+{{- end -}}
 
 {{- /* try to find the page */ -}}
-{{ if $dest }}{{ with or
+{{- if $dest }}{{ with or
 	(where site.Pages "RelPermalink" $dest)
 	(where site.Pages "Permalink" $dest)
 	(where site.Pages "Aliases" "intersect" (slice $dest))
 	(where site.Pages "Params.id" ($dest | strings.TrimPrefix "/"))
 }}{{ with index . 0 -}}
-	{{ $page = . }}
+	{{- $page = . -}}
 	{{- $dest = .RelPermalink -}}
 
 	{{- /* set the title according to the defined link title */ -}}
@@ -31,10 +31,10 @@
 {{- end -}}
 
 {{- if $external }}{{ with site.Data.links -}}
-	{{ with index . $.Destination -}}{{ with .data -}}
+	{{- with index . $.Destination }}{{ with .data -}}
 		{{- if .doNotLink -}}
 			{{- $doNotLink = true -}}
-			{{- warnf "link %s seems broken, will not be linked to" $.Destination }}
+			{{- warnf "link %s seems broken, will not be linked to" $.Destination -}}
 		{{- end -}}
 
 		{{- /* set the title according to the web page itself */ -}}
@@ -42,9 +42,9 @@
 
 		{{- /* was redirected, send people to the right link. */ -}}
 		{{- with .location }}{{ $dest = . }}{{ end -}}
-	{{- end -}}{{- else -}}{{ if not $page }}
+	{{- end }}{{ else }}{{ if not $page -}}
 		{{- $doNotLink = true -}}
-		{{- warnf "external link %q does not appear in the link data and will not be rendered" $.Destination }}
+		{{- warnf "external link %q does not appear in the link data and will not be rendered" $.Destination -}}
 	{{- end }}{{ end -}}
 {{- end }}{{ end -}}
 
@@ -60,28 +60,43 @@
 		{{- $class = $class | append "external" -}}
 	{{- else if $dest -}}
 		{{- $class = $class | append "internal" -}}
-	{{ else if $anchor }}
-		{{ $class = $class | append "anchor" -}}
+	{{- else if $anchor -}}
+		{{- $class = $class | append "anchor" -}}
+	{{- end -}}
+
+	{{- $href := $dest -}}
+	{{- with $anchor -}}
+		{{- $href = printf "%s#%s" $href . -}}
+	{{- end -}}
+
+	{{- $target := .Target -}}
+	{{- if $external -}}
+		{{/*
+			Open external links in a new tab
+			NOTE: This might not be a good reason, see: https://css-tricks.com/use-target_blank/#aa-a-bad-reason-internal-links-and-external-links-are-different
+			*/}}
+		{{- $target = "_blank" -}}
+	{{- end -}}
+
+	{{- $rel := .Rel -}}
+	{{- if $external -}}
+		{{/* Protects site from malicious intentions (specifically, the phishing attack called reverse tabnabbing) */}}
+		{{- $rel = $rel | default "noopener" -}}
 	{{- end -}}
 
 	<a
-		{{/* Link to the destination we have calculated */}}
-		href="{{ $dest | safeURL }}{{ with $anchor }}#{{ . }}{{ end }}"
-		{{/* Add the title we have determined */}}
-		{{ with $title }} title="{{ . }}"{{ end }}
-		{{/* Add all classes for custom styling */}}
-		{{ with $class }} class="{{ delimit . " " }}"{{ end }}
+		{{- /* Link to the destination we have calculated */ -}}
+		{{- with $href }} href="{{ . }}"{{ end -}}
 
-		{{ if $external }}
-			{{/*
-				Open external links in a new tab
-				NOTE: This might not be a good reason, see: https://css-tricks.com/use-target_blank/#aa-a-bad-reason-internal-links-and-external-links-are-different
-			*/}}
-			target="_blank"
-			{{/* Protects site from malicious intentions (specifically, the phishing attack called reverse tabnabbing) */}}
-			rel="noopener"
-		{{ end }}
+		{{- /* Add the title we have determined */ -}}
+		{{- with $title }} title="{{ . }}"{{ end -}}
 
-	{{/* Make sure the text gets properly rendered even if the user decides to have new lines in it. */}}
+		{{- /* Add all classes for custom styling */ -}}
+		{{- with $class }} class="{{ delimit . " " }}"{{ end -}}
+
+		{{- with $target }} target="{{ . }}"{{ end -}}
+		{{- with $rel }} rel="{{ . }}"{{ end -}}
+
+	{{- /* Make sure the text gets properly rendered even if the user decides to have new lines in it. */ -}}
 	>{{ replace .Text "\n" "<br>" | safeHTML }}</a>
 {{- end -}}

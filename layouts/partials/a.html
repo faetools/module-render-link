@@ -1,3 +1,9 @@
+{{ if not .Destination }}
+	{{ warnf "%s has a link without destination (text: %q)" .Page .Text }}
+{{ else if not .Text }}
+	{{ warnf "%s has a link without text (destination: %q)" .Page .Destination }}
+{{ end }}
+
 {{- $title := .Title -}}
 {{- $dest := index (split .Destination "#") 0 -}}
 {{- $anchor := index (split .Destination "#") 1 -}}

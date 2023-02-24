@@ -34,7 +34,13 @@
 {{- /* don't link if it's internal but we can't find it */ -}}
 {{- if not (or $external $page) -}}
 	{{- $doNotLink = true -}}
-	{{- warnf "internal link %q was not found and will not be rendered" $.Destination -}}
+
+	{{/* If the destination is an ID, we just assume the destination has just not been published yet. */}}
+	{{- $isID := findRE `^/[a-z0-9]{8}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{12}$` $.Destination -}}
+
+	{{- if not $isID -}}
+		{{- warnf "internal link %q was not found and will not be rendered" $.Destination -}}
+	{{- end -}}
 {{- end -}}
 
 {{- if $external }}{{ with site.Data.links -}}

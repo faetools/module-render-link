@@ -125,5 +125,8 @@
 		{{- end -}}
 
 	{{- /* Make sure the text gets properly rendered even if the user decides to have new lines in it. */ -}}
-	>{{ .Text | replaceRE "(<br>|\n)+" "<br>" | safeHTML }}</a>
+	>{{ .Text | replaceRE "(<br>|\n)+" "<br>" | safeHTML }}
+
+	{{- if hasPrefix $dest "https://geni.us" }}*{{ end -}}
+	</a>
 {{- end -}}

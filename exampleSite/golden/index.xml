@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>The Home Page on Example Render Link Site</title>
+		<link>https://example.org/</link>
+		<description>Recent content in The Home Page on Example Render Link Site</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+			<atom:link href="https://example.org/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title></title>
+				<link>https://example.org/a-page/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://example.org/a-page/</guid>
+				<description>&lt;p&gt;This is a page with an ID.&lt;/p&gt;&#xA;&lt;h2 id=&#34;a9cc6fd1-4d87-4c16-827b-94adf0fabcdd&#34;&gt;a9cc6fd1-4d87-4c16-827b-94adf0fabcdd&lt;/h2&gt;&#xA;&lt;p&gt;This is a heading with an ID.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

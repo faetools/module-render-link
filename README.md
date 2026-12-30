@@ -3,9 +3,52 @@
 
 [![Template Reference](https://img.shields.io/badge/reference-templates-blue)](docs/reference.md) ![Template Coverage](https://img.shields.io/badge/template_coverage-100%25-brightgreen) [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
+<h3 align="center">Links that find their page, and speak up when they can't</h3>
+
+A Hugo module that takes care of the links in Markdown. A link to a page of the site can name it by its address, its slug, an old address or an ID that never changes, so it still works after the page has moved. Links to other sites open in a new tab. A link to a page that does not exist becomes plain text, and the build says so, so no reader ends on an error page.
+
+## Usage
+
+Import the module in the configuration of the site or module:
+
+```yaml
+module:
+  imports:
+    - path: github.com/faetools/module-render-link
+```
+
+Links in Markdown need nothing else:
+
+```markdown
+See [how it works](/how-it-works/), or [the same page by its ID](/e719a573-8d52-4a83-9e4c-7f8949e975ca).
+```
+
+For the second, the page has the ID in its front matter:
+
+```yaml
+id: e719a573-8d52-4a83-9e4c-7f8949e975ca
+```
+
+A link by an ID that no page has yet becomes plain text without a warning, so you can link to a draft.
+
+The shortcode `a` takes more, such as a class or a download, and templates have a partial of the same name:
+
+```go-html-template
+{{< a href="https://example.org/report.pdf" class="button" download="Report 2026.pdf" >}}Download the report{{< /a >}}
+```
+
+Links to files of the site itself, such as `/report.pdf`, and to telephone numbers, `tel:`, are not supported yet and become plain text.
+
+Links have the class `external`, `internal` or `anchor`, for a style of your own.
+
+### Data about other sites
+
+Where the site has `data/links`, the module looks up each link to another site in it, by address. An entry's `data` can hold `title`, for the link's title, `location`, the address it moved to, and `doNotLink`, for a dead link, which becomes plain text. The build warns of each address without an entry.
+
 ## Additional Information
 
 - [**Template Reference**](docs/reference.md): the partials, shortcodes and render hooks, as their contracts document them.
+- [**Roadmap**](docs/roadmap.md): what is planned and not yet done.
 
 ## Contributing
 
